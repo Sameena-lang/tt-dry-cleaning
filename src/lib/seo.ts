@@ -37,16 +37,17 @@ export function useSeo(options: SeoOptions) {
 
     if (options.url) {
       setMeta("og:url", options.url, true);
+    }
+
+    const canonicalUrl = options.canonical || options.url;
+    if (canonicalUrl) {
       let link: HTMLLinkElement | null = document.head.querySelector("link[rel='canonical']");
       if (!link) {
         link = document.createElement("link");
         link.setAttribute("rel", "canonical");
         document.head.appendChild(link);
       }
-      link.setAttribute("href", options.url);
-      if (options.canonical) {
-        link.setAttribute("href", options.canonical);
-      }
+      link.setAttribute("href", canonicalUrl);
     }
 
     if (options.image) {

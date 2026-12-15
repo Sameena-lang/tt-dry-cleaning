@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ttdrycleaning.com/</loc>
+    <loc>https://tt-dry-cleaning.vercel.app/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ttdrycleaning.com/price-list</loc>
+    <loc>https://tt-dry-cleaning.vercel.app/price-list</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tt-dry-cleaning.vercel.app/laundry-service-porur</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tt-dry-cleaning.vercel.app/dry-cleaning-porur</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

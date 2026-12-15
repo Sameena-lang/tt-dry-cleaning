@@ -130,8 +130,13 @@ const Hero: React.FC = () => {
             className="hidden lg:flex justify-end"
           >
             <img
-              src="/hero.png"
-              alt="Laundry Service"
+              src="/hero.webp"
+              alt="TT Dry Cleaning laundry and dry cleaning service near SRM Ramapuram, Porur, Chennai"
+              width={380}
+              height={380}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="w-[380px] h-auto drop-shadow-xl"
             />
           </motion.div>

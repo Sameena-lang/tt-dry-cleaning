@@ -142,6 +142,9 @@ const Header: React.FC = () => {
               <img
                 src="/logo.png"
                 alt="TT Dry Cleaning"
+                width={48}
+                height={48}
+                decoding="async"
                 className="w-full h-full object-contain"
               />
             </motion.div>

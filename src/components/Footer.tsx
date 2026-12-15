@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Instagram, Facebook } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 /* 🔹 SAFE fade animation */
 const fadeOnly = {
@@ -68,7 +69,7 @@ const Footer = () => {
       {/* ⚪ MAIN FOOTER */}
       <div className="max-w-7xl mx-auto px-6 pt-24 pb-12">
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10">
 
           {/* BRAND */}
           <div className="lg:col-span-2 space-y-4">
@@ -114,6 +115,29 @@ const Footer = () => {
               <li>FAQs</li>
               <li>Student Offers</li>
               <li>Feedback</li>
+            </ul>
+          </div>
+
+          {/* SERVICE AREAS */}
+          <div>
+            <h4 className="font-semibold mb-4 text-slate-900">Service Areas</h4>
+            <ul className="space-y-2 text-sm text-slate-600">
+              <li>
+                <Link
+                  to="/laundry-service-porur"
+                  className="hover:text-sky-500 transition-colors"
+                >
+                  Laundry Service in Porur
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/dry-cleaning-porur"
+                  className="hover:text-sky-500 transition-colors"
+                >
+                  Dry Cleaning in Porur
+                </Link>
+              </li>
             </ul>
           </div>
 

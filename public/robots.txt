@@ -14,4 +14,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://ttdrycleaning.com/sitemap.xml
+Sitemap: https://tt-dry-cleaning.vercel.app/sitemap.xml

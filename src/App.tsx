@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Index from "./pages/Index";
 import PriceList from "./pages/PriceList";
+import LaundryServicePorur from "./pages/LaundryServicePorur";
+import DryCleaningPorur from "./pages/DryCleaningPorur";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +22,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/price-list" element={<PriceList />} />
+            <Route path="/laundry-service-porur" element={<LaundryServicePorur />} />
+            <Route path="/dry-cleaning-porur" element={<DryCleaningPorur />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

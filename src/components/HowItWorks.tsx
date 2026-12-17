@@ -1,5 +1,5 @@
 import { CalendarCheck, Sparkles, Truck } from "lucide-react";
-import { motion, easeOut } from "framer-motion";
+import { m, easeOut } from "framer-motion";
 import type { FC } from "react";
 
 interface StepItem {
@@ -58,7 +58,7 @@ const HowItWorks: FC = () => {
   return (
     <section id="how-it-works" className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -72,9 +72,9 @@ const HowItWorks: FC = () => {
           <p className="text-muted-foreground text-lg">
             Simple, hassle-free laundry and dry cleaning in three easy steps.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -85,7 +85,7 @@ const HowItWorks: FC = () => {
             const Icon = item.icon;
 
             return (
-              <motion.div
+              <m.div
                 key={item.step}
                 variants={cardVariants}
                 whileHover={{ y: -6 }}
@@ -107,10 +107,10 @@ const HowItWorks: FC = () => {
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {item.description}
                 </p>
-              </motion.div>
+              </m.div>
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

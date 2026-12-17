@@ -1,6 +1,6 @@
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Instagram, Facebook } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 
 /* 🔹 SAFE fade animation */
@@ -19,7 +19,7 @@ const Footer = () => {
     <footer className="bg-slate-100">
 
       {/* 🔵 CTA SECTION (NO OVERLAP – SAFE) */}
-      <motion.div
+      <m.div
         variants={fadeOnly}
         initial="hidden"
         whileInView="visible"
@@ -64,7 +64,7 @@ const Footer = () => {
           </div>
 
         </div>
-      </motion.div>
+      </m.div>
 
       {/* ⚪ MAIN FOOTER */}
       <div className="max-w-7xl mx-auto px-6 pt-24 pb-12">

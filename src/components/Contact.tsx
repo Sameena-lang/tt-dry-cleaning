@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   PhoneCall,
   MessageCircle,
@@ -72,7 +72,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-20">
 
         {/* LEFT SIDE */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -81,7 +81,7 @@ export default function Contact() {
             Contact Us
           </p>
 
-          <h2 className="text-5xl font-bold mt-2 mb-6">
+          <h2 className="text-3xl sm:text-5xl font-bold mt-2 mb-6">
             Get In Touch
           </h2>
 
@@ -166,10 +166,10 @@ export default function Contact() {
               Book Pickup on WhatsApp
             </a>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* RIGHT SIDE FORM */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -253,7 +253,7 @@ export default function Contact() {
               </Button>
             </form>
           )}
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

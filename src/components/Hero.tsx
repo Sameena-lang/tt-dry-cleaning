@@ -11,7 +11,7 @@ import {
   Package
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const services = [
   { icon: Zap, label: "Steam Ironing" },
@@ -44,7 +44,7 @@ const Hero: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-14 items-center">
 
           {/* LEFT CONTENT */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
@@ -79,7 +79,7 @@ const Hero: React.FC = () => {
             {/* Trust badges */}
             <div className="flex flex-wrap gap-3">
               {trustBadges.map((badge, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -88,7 +88,7 @@ const Hero: React.FC = () => {
                 >
                   <CheckCircle className="w-3 h-3 text-green-600" />
                   {badge}
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -120,17 +120,17 @@ const Hero: React.FC = () => {
                 3–5 km Service Area
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* RIGHT IMAGE */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="hidden lg:flex justify-end"
           >
             <img
-              src="/hero.webp"
+              src="/hero.png"
               alt="TT Dry Cleaning laundry and dry cleaning service near SRM Ramapuram, Porur, Chennai"
               width={380}
               height={380}
@@ -139,13 +139,13 @@ const Hero: React.FC = () => {
               decoding="async"
               className="w-[380px] h-auto drop-shadow-xl"
             />
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
       {/* ================= MOVING STRIP ================= */}
       <div className="absolute bottom-0 left-0 w-full overflow-hidden">
-        <motion.div
+        <m.div
           className="flex w-max gap-16 items-center py-4"
           animate={{ x: ["0px", "-50%"] }}
           transition={{
@@ -166,7 +166,7 @@ const Hero: React.FC = () => {
               </div>
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
 
       <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent to-white pointer-events-none" />

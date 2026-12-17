@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
@@ -41,7 +41,7 @@ const Testimonials = () => {
       </div>
 
       {/* SLIDER */}
-      <motion.div
+      <m.div
         className="flex gap-8 w-max px-6"
         animate={{ x: ["0%", "-50%"] }}
         transition={{
@@ -93,7 +93,7 @@ const Testimonials = () => {
             <Quote className="absolute bottom-5 right-5 w-8 h-8 text-sky-100" />
           </div>
         ))}
-      </motion.div>
+      </m.div>
     </section>
   );
 };

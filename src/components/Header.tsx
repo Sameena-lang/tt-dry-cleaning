@@ -9,11 +9,9 @@ import {
   LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { motion, AnimatePresence, Variants, Transition } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { m, AnimatePresence, Variants, Transition } from "framer-motion";
 
 type NavLink = {
   href: string;
@@ -22,53 +20,42 @@ type NavLink = {
 };
 
 const Header: React.FC = () => {
-  const MotionNavLink = motion(NavLink);
+  const MotionNavLink = m.create(NavLink);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [isHidden, setIsHidden] = useState<boolean>(false);
   const headerRef = useRef<HTMLElement>(null);
 
-  // GSAP ScrollTrigger setup for header animations
-  useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const headerEl = headerRef.current;
-    if (!headerEl) return;
+  // Passive scroll listener for header shrink/blur and hide/show on scroll direction
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
 
-    const ctx = gsap.context(() => {
-      // timeline for background/height
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: headerEl,
-          start: "top top",
-          end: "+=200",
-          scrub: 0.3,
-        },
-      });
+    const updateHeader = () => {
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 20);
 
-      tl.to(headerEl, {
-        backdropFilter: "blur(20px)",
-        backgroundColor: "rgba(255,255,255,0.95)",
-        height: "4rem",
-        ease: "none",
-      });
+      if (currentY <= 20) {
+        setIsHidden(false);
+      } else if (currentY > lastY) {
+        setIsHidden(true);
+      } else if (currentY < lastY) {
+        setIsHidden(false);
+      }
 
-      // hide/show header based on scroll direction
-      ScrollTrigger.create({
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => {
-          if (self.direction === -1) {
-            gsap.to(headerEl, { y: 0, duration: 0.3, ease: "power2.out" });
-          } else {
-            gsap.to(headerEl, { y: -headerEl.offsetHeight, duration: 0.3, ease: "power2.out" });
-          }
-        },
-      });
-    }, headerRef);
-
-    return () => {
-      ctx.revert();
-      // kill any remaining ScrollTrigger instances since there's no static `kill` method
-      ScrollTrigger.getAll().forEach((st) => st.kill());
+      lastY = currentY;
+      ticking = false;
     };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const navLinks: NavLink[] = [
@@ -112,9 +99,13 @@ const Header: React.FC = () => {
   };
 
   return (
-    <motion.header
+    <m.header
       ref={headerRef}
-      className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md transition-shadow duration-300 shadow-soft"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out shadow-soft ${
+        isScrolled
+          ? "bg-white/95 backdrop-blur-[20px] h-16"
+          : "bg-card/95 backdrop-blur-md"
+      } ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1, transition: { type: "spring", stiffness: 120 } }}
     >
@@ -133,7 +124,7 @@ const Header: React.FC = () => {
               }
             }}
           >
-            <motion.div
+            <m.div
               variants={logoVariants}
               initial="hidden"
               animate="visible"
@@ -147,9 +138,9 @@ const Header: React.FC = () => {
                 decoding="async"
                 className="w-full h-full object-contain"
               />
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               variants={logoVariants}
               initial="hidden"
               animate="visible"
@@ -162,11 +153,11 @@ const Header: React.FC = () => {
               <p className="text-xs text-muted-foreground">
                 Laundry | Dry Cleaning | Ironing
               </p>
-            </motion.div>
+            </m.div>
           </Link>
 
           {/* DESKTOP NAV */}
-          <motion.nav
+          <m.nav
             className="hidden lg:flex items-center gap-10"
             initial="hidden"
             animate="visible"
@@ -174,7 +165,7 @@ const Header: React.FC = () => {
             {navLinks.map(({ href, label, icon: Icon }, idx) => {
               if (href.startsWith("#")) {
                 return (
-                  <motion.a
+                  <m.a
                     key={href}
                     href={href}
                     custom={idx}
@@ -189,7 +180,7 @@ const Header: React.FC = () => {
                   >
                     <Icon className="w-4 h-4 text-sky-600/80" />
                     {label}
-                  </motion.a>
+                  </m.a>
                 );
               }
               return (
@@ -210,7 +201,7 @@ const Header: React.FC = () => {
                 </MotionNavLink>
               );
             })}
-          </motion.nav>
+          </m.nav>
 
           {/* RIGHT SIDE */}
           <div className="flex items-center gap-3">
@@ -227,7 +218,7 @@ const Header: React.FC = () => {
             </Button>
 
             {/* MOBILE MENU TOGGLE */}
-            <motion.button
+            <m.button
               className="lg:hidden p-2"
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-label="Toggle menu"
@@ -235,14 +226,14 @@ const Header: React.FC = () => {
               animate={{ rotate: isMenuOpen ? 90 : 0, transition: { type: "spring", stiffness: 500 } }}
             >
               {isMenuOpen ? <X /> : <Menu />}
-            </motion.button>
+            </m.button>
           </div>
         </div>
 
         {/* MOBILE NAV */}
         <AnimatePresence>
           {isMenuOpen && (
-            <motion.nav
+            <m.nav
               className="lg:hidden py-4 border-t overflow-hidden"
               variants={mobileMenuVariants}
               initial="hidden"
@@ -254,7 +245,7 @@ const Header: React.FC = () => {
                 {navLinks.map(({ href, label, icon: Icon }) => {
                   if (href.startsWith("#")) {
                     return (
-                      <motion.a
+                      <m.a
                         key={href}
                         href={href}
                         variants={navItemVariants}
@@ -270,7 +261,7 @@ const Header: React.FC = () => {
                       >
                         <Icon className="w-5 h-5 text-sky-600" />
                         {label}
-                      </motion.a>
+                      </m.a>
                     );
                   }
                   return (
@@ -299,11 +290,11 @@ const Header: React.FC = () => {
                   Price List
                 </Link>
               </div>
-            </motion.nav>
+            </m.nav>
           )}
         </AnimatePresence>
       </div>
-    </motion.header>
+    </m.header>
   );
 };
 

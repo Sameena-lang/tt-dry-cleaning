@@ -1,4 +1,4 @@
-import { motion, cubicBezier } from "framer-motion";
+import { m, cubicBezier } from "framer-motion";
 import {
   PhoneCall,
   Truck,
@@ -78,7 +78,7 @@ const PickupDelivery: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-14 items-center">
 
           {/* ---------- LEFT SIDE : VIDEO ---------- */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -97,10 +97,10 @@ const PickupDelivery: React.FC = () => {
             >
               Your browser does not support the video tag.
             </video>
-          </motion.div>
+          </m.div>
 
           {/* ---------- RIGHT SIDE : STEPS ---------- */}
-          <motion.div
+          <m.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
@@ -110,7 +110,7 @@ const PickupDelivery: React.FC = () => {
             {steps.map((step) => {
               const Icon = step.icon;
               return (
-                <motion.div
+                <m.div
                   key={step.id}
                   variants={itemVariants}
                   className="flex items-start gap-5"
@@ -129,10 +129,10 @@ const PickupDelivery: React.FC = () => {
                       {step.desc}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
-          </motion.div>
+          </m.div>
 
         </div>
       </div>

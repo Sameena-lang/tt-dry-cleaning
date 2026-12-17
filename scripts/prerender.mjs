@@ -77,6 +77,7 @@ async function prerender() {
     for (const route of ROUTES) {
       const targetUrl = `${baseUrl}${route}`;
       await page.goto(targetUrl, { waitUntil: "networkidle" });
+      await page.waitForSelector("h1", { state: "attached", timeout: 10000 });
       await scrollToTriggerAnimations(page);
 
       const html = await page.content();

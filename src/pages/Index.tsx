@@ -24,7 +24,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main className="overflow-x-hidden">
         <Hero />
         <Services />
         <HowItWorks />

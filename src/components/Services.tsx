@@ -1,5 +1,5 @@
 import { Shirt, Sparkles, Wind, Scissors, ArrowRight } from "lucide-react";
-import { motion, easeOut } from "framer-motion";
+import { m, easeOut } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { FC } from "react";
 
@@ -14,6 +14,8 @@ interface ServiceItem {
   description: string;
   alt: string;
   image: string;
+  width: number;
+  height: number;
   icon: FC<{ className?: string }>;
 }
 
@@ -49,6 +51,8 @@ const Services: FC = () => {
       description: "Everyday wash and fold care for your regular clothes with neat finishing.",
       alt: "Laundry Express wash and fold service at TT Dry Cleaning",
       image: laundryImg,
+      width: 2119,
+      height: 1415,
       icon: Shirt,
     },
     {
@@ -56,6 +60,8 @@ const Services: FC = () => {
       description: "Targeted pre-treatment and gentle stain removal for tough spots on garments.",
       alt: "Stain Cleaning and garment spot treatment at TT Dry Cleaning",
       image: stainImg,
+      width: 2121,
+      height: 1414,
       icon: Scissors,
     },
     {
@@ -63,6 +69,8 @@ const Services: FC = () => {
       description: "Specialized dry cleaning for delicate fabrics, ethnic wear, suits, and formal attire.",
       alt: "Professional Dry Cleaning service for delicate garments at TT Dry Cleaning",
       image: dryCleanImg,
+      width: 1536,
+      height: 1024,
       icon: Sparkles,
     },
     {
@@ -70,6 +78,8 @@ const Services: FC = () => {
       description: "Crisp steam ironing to keep your daily and formal outfits wrinkle-free.",
       alt: "Steam Ironing Service for crisp, wrinkle-free clothes at TT Dry Cleaning",
       image: ironingImg,
+      width: 550,
+      height: 400,
       icon: Wind,
     },
   ];
@@ -79,7 +89,7 @@ const Services: FC = () => {
       <div className="container mx-auto px-4">
 
         {/* 🔹 Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -97,10 +107,10 @@ const Services: FC = () => {
             Enjoy a smoother, smarter laundry experience with services thoughtfully
             designed around your comfort and schedule.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* 🔹 Services Cards */}
-        <motion.div
+        <m.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -111,7 +121,7 @@ const Services: FC = () => {
             const Icon = service.icon;
 
             return (
-              <motion.div
+              <m.div
                 key={index}
                 variants={cardVariants}
                 whileHover={{ y: -8 }}
@@ -122,6 +132,8 @@ const Services: FC = () => {
                   <img
                     src={service.image}
                     alt={service.alt}
+                    width={service.width}
+                    height={service.height}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-64 object-cover"
@@ -151,10 +163,10 @@ const Services: FC = () => {
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

@@ -7,7 +7,7 @@ import {
   Shield,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 /* 🔹 Yellow Icon */
 const YellowIcon = ({ icon: Icon }: { icon: any }) => (
@@ -53,7 +53,7 @@ const StudentSection = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
           {/* LEFT CONTENT */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -60 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45 }}
@@ -77,7 +77,7 @@ const StudentSection = () => {
             {/* BENEFITS */}
             <div className="grid sm:grid-cols-2 gap-8 mb-10">
               {benefits.map((benefit, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   initial={{ opacity: 0, ...benefit.anim }}
                   whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
@@ -94,12 +94,12 @@ const StudentSection = () => {
                       {benefit.description}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
             {/* CTA */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
@@ -114,18 +114,18 @@ const StudentSection = () => {
                   Get Student Discount
                 </a>
               </Button>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {/* RIGHT CARD */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
             className="relative"
           >
-            <motion.div
+            <m.div
               animate={{ y: [0, -8, 0] }}
               transition={{ repeat: Infinity, duration: 4 }}
               className="bg-white rounded-3xl p-10 shadow-xl border border-slate-100"
@@ -170,12 +170,12 @@ const StudentSection = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Glow */}
             <div className="absolute -top-6 -right-6 w-28 h-28 bg-sky-200/40 rounded-full blur-3xl" />
             <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-yellow-200/40 rounded-full blur-3xl" />
-          </motion.div>
+          </m.div>
 
         </div>
       </div>

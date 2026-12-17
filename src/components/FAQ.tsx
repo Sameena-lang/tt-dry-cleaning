@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { FC, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -55,7 +55,7 @@ const FAQ: FC = () => {
   return (
     <section id="faq" className="py-20 bg-background">
       <div className="container mx-auto px-4 max-w-4xl">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -69,9 +69,9 @@ const FAQ: FC = () => {
           <p className="text-muted-foreground text-lg">
             Quick answers about our pickup, cleaning services, and booking.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
@@ -90,7 +90,7 @@ const FAQ: FC = () => {
               </AccordionItem>
             ))}
           </Accordion>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

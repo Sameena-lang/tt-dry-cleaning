@@ -45,7 +45,7 @@ const Hero: React.FC = () => {
 
           {/* LEFT CONTENT */}
           <m.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 1, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="max-w-xl text-slate-900 space-y-6"

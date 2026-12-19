@@ -101,11 +101,10 @@ const Header: React.FC = () => {
   return (
     <m.header
       ref={headerRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out shadow-soft ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out shadow-soft ${isScrolled
           ? "bg-white/95 backdrop-blur-[20px] h-16"
           : "bg-card/95 backdrop-blur-md"
-      } ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
+        } ${isHidden ? "-translate-y-full" : "translate-y-0"}`}
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1, transition: { type: "spring", stiffness: 120 } }}
     >
@@ -131,7 +130,7 @@ const Header: React.FC = () => {
               className="w-10 h-10 md:w-12 md:h-12"
             >
               <img
-                src="/logo.png"
+                src="/logo.webp"
                 alt="TT Dry Cleaning"
                 width={48}
                 height={48}
@@ -190,8 +189,7 @@ const Header: React.FC = () => {
                   custom={idx}
                   variants={navItemVariants}
                   className={({ isActive }) =>
-                    `flex items-center gap-2 text-foreground/80 hover:text-sky-600 font-medium ${
-                      isActive ? "text-sky-600" : ""
+                    `flex items-center gap-2 text-foreground/80 hover:text-sky-600 font-medium ${isActive ? "text-sky-600" : ""
                     }`
                   }
                   whileHover={{ scale: 1.05 }}

@@ -3,7 +3,7 @@ import { m, easeOut } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { FC } from "react";
 
-import laundryImg from "../assets/laundry.webp";
+import laundryImg from "../assets/laundry-optimized.webp";
 import dryCleanImg from "../assets/dry-cleaning.webp";
 import ironingImg from "../assets/ironing.webp";
 import stainImg from "../assets/express.webp";
@@ -51,8 +51,8 @@ const Services: FC = () => {
       description: "Everyday wash and fold care for your regular clothes with neat finishing.",
       alt: "Laundry Express wash and fold service at TT Dry Cleaning",
       image: laundryImg,
-      width: 2119,
-      height: 1415,
+      width: 768,
+      height: 513,
       icon: Shirt,
     },
     {

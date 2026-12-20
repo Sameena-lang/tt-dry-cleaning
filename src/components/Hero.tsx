@@ -34,7 +34,7 @@ const Hero: React.FC = () => {
   return (
     <section
       className="relative min-h-screen overflow-hidden bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url('/hero-bg.png')" }}
+      style={{ backgroundImage: "url('/hero-bg.webp')" }}
     >
       {/* LIGHT + BLUE but LITTLE DARKER */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/50 via-sky-400/60 to-blue-600/70" />

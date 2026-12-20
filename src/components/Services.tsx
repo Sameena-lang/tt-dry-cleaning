@@ -7,7 +7,6 @@ import laundryImg from "../assets/laundry-optimized.webp";
 import dryCleanImg from "../assets/dry-cleaning.webp";
 import ironingImg from "../assets/ironing.webp";
 import stainImg from "../assets/express.webp";
-
 /* 🔹 Types */
 interface ServiceItem {
   title: string;

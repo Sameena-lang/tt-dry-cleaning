@@ -1,4 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/poppins/800.css";
 
 @tailwind base;
 @tailwind components;
@@ -50,7 +58,7 @@
     --shadow-sm: 0 1px 3px 0 hsl(215 25% 15% / 0.08);
     --shadow-md: 0 4px 12px -2px hsl(215 25% 15% / 0.1);
     --shadow-lg: 0 12px 32px -8px hsl(215 25% 15% / 0.15);
-    --shadow-card: 
+    --shadow-card:
       0 2px 8px -2px hsl(215 25% 15% / 0.08),
       0 4px 16px -4px hsl(215 25% 15% / 0.06);
   }
@@ -83,7 +91,8 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* 80px to account for fixed header */
+    scroll-padding-top: 5rem;
+    /* 80px to account for fixed header */
   }
 
   body {
@@ -91,7 +100,12 @@
     font-family: 'Inter', system-ui, sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Poppins', 'Inter', system-ui, sans-serif;
     @apply font-bold tracking-tight;
   }
@@ -104,19 +118,15 @@
 
 @layer components {
   .hero-gradient {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--hero-gradient-start)) 0%,
-      hsl(var(--hero-gradient-end)) 100%
-    );
+    background: linear-gradient(135deg,
+        hsl(var(--hero-gradient-start)) 0%,
+        hsl(var(--hero-gradient-end)) 100%);
   }
 
   .text-gradient {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--primary)) 0%,
-      hsl(var(--hero-gradient-end)) 100%
-    );
+    background: linear-gradient(135deg,
+        hsl(var(--primary)) 0%,
+        hsl(var(--hero-gradient-end)) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -132,16 +142,11 @@
   }
 
   .btn-whatsapp {
-    @apply bg-[hsl(var(--whatsapp))]
-           hover:bg-[hsl(var(--whatsapp-hover))]
-           text-white font-semibold
-           transition-all duration-200;
+    @apply bg-[hsl(var(--whatsapp))] hover:bg-[hsl(var(--whatsapp-hover))] text-white font-semibold transition-all duration-200;
   }
 
   .btn-phone {
-    @apply bg-primary hover:bg-primary/90
-           text-primary-foreground font-semibold
-           transition-all duration-200;
+    @apply bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all duration-200;
   }
 
   .section-padding {
@@ -162,9 +167,12 @@
   }
 
   @keyframes float {
-    0%, 100% {
+
+    0%,
+    100% {
       transform: translateY(0);
     }
+
     50% {
       transform: translateY(-10px);
     }
@@ -175,9 +183,12 @@
   }
 
   @keyframes pulse-soft {
-    0%, 100% {
+
+    0%,
+    100% {
       opacity: 1;
     }
+
     50% {
       opacity: 0.8;
     }

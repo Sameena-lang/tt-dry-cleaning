@@ -80,6 +80,47 @@ async function prerender() {
       await page.waitForSelector("h1", { state: "attached", timeout: 10000 });
       await scrollToTriggerAnimations(page);
 
+      if (route === "/") {
+        const selectors = [
+          "#services",
+          "#how-it-works",
+          "#students",
+          "#pickup",
+          "#faq",
+          "#contact-name",
+          "footer",
+        ];
+        await scrollToTriggerAnimations(page);
+        for (const sel of selectors) {
+          if (sel === "footer") {
+            await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+          } else {
+            const scrollTarget = sel === "#contact-name" ? "#contact" : sel;
+            const loc = page.locator(scrollTarget).first();
+            if ((await loc.count()) > 0) {
+              await loc.scrollIntoViewIfNeeded();
+            }
+          }
+          try {
+            await page.waitForSelector(sel, {
+              state: "attached",
+              timeout: 10000,
+            });
+          } catch {
+            throw new Error(
+              `Timed out waiting for deferred section (${sel}) to mount during prerender.`
+            );
+          }
+        }
+        await page.waitForTimeout(300);
+      }
+
+      await page.evaluate(() => {
+        document
+          .querySelectorAll('link[rel="modulepreload"][as="script"]')
+          .forEach((el) => el.remove());
+      });
+
       const html = await page.content();
       const outFile =
         route === "/"

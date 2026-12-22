@@ -3,16 +3,21 @@ import { m, easeOut } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { FC } from "react";
 
-import laundryImg from "../assets/laundry-optimized.webp";
-import dryCleanImg from "../assets/dry-cleaning.webp";
+import laundryImg from "../assets/laundry-optimized-800-q78.webp";
+import laundryImgSmall from "../assets/laundry-optimized-400.webp";
+import dryCleanImg from "../assets/dry-cleaning-800.webp";
+import dryCleanImgSmall from "../assets/dry-cleaning-400.webp";
 import ironingImg from "../assets/ironing.webp";
-import stainImg from "../assets/express.webp";
+import ironingImgSmall from "../assets/ironing-400.webp";
+import stainImg from "../assets/express-800.webp";
+import stainImgSmall from "../assets/express-400.webp";
 /* 🔹 Types */
 interface ServiceItem {
   title: string;
   description: string;
   alt: string;
   image: string;
+  imageSmall: string;
   width: number;
   height: number;
   icon: FC<{ className?: string }>;
@@ -50,8 +55,9 @@ const Services: FC = () => {
       description: "Everyday wash and fold care for your regular clothes with neat finishing.",
       alt: "Laundry Express wash and fold service at TT Dry Cleaning",
       image: laundryImg,
-      width: 768,
-      height: 513,
+      imageSmall: laundryImgSmall,
+      width: 800,
+      height: 534,
       icon: Shirt,
     },
     {
@@ -59,8 +65,9 @@ const Services: FC = () => {
       description: "Targeted pre-treatment and gentle stain removal for tough spots on garments.",
       alt: "Stain Cleaning and garment spot treatment at TT Dry Cleaning",
       image: stainImg,
-      width: 2121,
-      height: 1414,
+      imageSmall: stainImgSmall,
+      width: 800,
+      height: 533,
       icon: Scissors,
     },
     {
@@ -68,8 +75,9 @@ const Services: FC = () => {
       description: "Specialized dry cleaning for delicate fabrics, ethnic wear, suits, and formal attire.",
       alt: "Professional Dry Cleaning service for delicate garments at TT Dry Cleaning",
       image: dryCleanImg,
-      width: 1536,
-      height: 1024,
+      imageSmall: dryCleanImgSmall,
+      width: 800,
+      height: 533,
       icon: Sparkles,
     },
     {
@@ -77,6 +85,7 @@ const Services: FC = () => {
       description: "Crisp steam ironing to keep your daily and formal outfits wrinkle-free.",
       alt: "Steam Ironing Service for crisp, wrinkle-free clothes at TT Dry Cleaning",
       image: ironingImg,
+      imageSmall: ironingImgSmall,
       width: 550,
       height: 400,
       icon: Wind,
@@ -130,6 +139,8 @@ const Services: FC = () => {
                 <div className="relative">
                   <img
                     src={service.image}
+                    srcSet={`${service.imageSmall} 400w, ${service.image} ${service.width}w`}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                     alt={service.alt}
                     width={service.width}
                     height={service.height}

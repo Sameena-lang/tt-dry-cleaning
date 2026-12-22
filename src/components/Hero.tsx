@@ -45,7 +45,7 @@ const Hero: React.FC = () => {
 
           {/* LEFT CONTENT */}
           <m.div
-            initial={{ opacity: 1, x: -40 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="max-w-xl text-slate-900 space-y-6"
@@ -129,15 +129,10 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="hidden lg:flex justify-end"
           >
-            <img
-              src="/hero.png"
-              alt="TT Dry Cleaning laundry and dry cleaning service near SRM Ramapuram, Porur, Chennai"
-              width={380}
-              height={380}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="w-[380px] h-auto drop-shadow-xl"
+            <div
+              role="img"
+              aria-label="TT Dry Cleaning laundry and dry cleaning service near SRM Ramapuram, Porur, Chennai"
+              className="w-[380px] h-[361px] lg:bg-[url('/hero.png')] bg-contain bg-no-repeat bg-center drop-shadow-xl"
             />
           </m.div>
         </div>
@@ -145,15 +140,7 @@ const Hero: React.FC = () => {
 
       {/* ================= MOVING STRIP ================= */}
       <div className="absolute bottom-0 left-0 w-full overflow-hidden">
-        <m.div
-          className="flex w-max gap-16 items-center py-4"
-          animate={{ x: ["0px", "-50%"] }}
-          transition={{
-            duration: 25,
-            ease: "linear",
-            repeat: Infinity
-          }}
-        >
+        <div className="flex w-max gap-16 items-center py-4 animate-hero-marquee">
           {[...services, ...services].map((service, index) => {
             const Icon = service.icon;
             return (
@@ -166,7 +153,7 @@ const Hero: React.FC = () => {
               </div>
             );
           })}
-        </m.div>
+        </div>
       </div>
 
       <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent to-white pointer-events-none" />

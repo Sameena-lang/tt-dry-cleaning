@@ -101,7 +101,7 @@ const Header: React.FC = () => {
   return (
     <m.header
       ref={headerRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out shadow-soft ${isScrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-out shadow-soft ${isScrolled
           ? "bg-white/95 backdrop-blur-[20px] h-16"
           : "bg-card/95 backdrop-blur-md"
         } ${isHidden ? "-translate-y-full" : "translate-y-0"}`}

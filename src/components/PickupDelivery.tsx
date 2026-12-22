@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { m, cubicBezier } from "framer-motion";
 import {
   PhoneCall,
@@ -55,6 +56,27 @@ const itemVariants = {
 
 /* ===================== COMPONENT ===================== */
 const PickupDelivery: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          videoEl.play().catch(() => {});
+        } else {
+          videoEl.pause();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(videoEl);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="pickup" className="bg-slate-50 py-20">
       <div className="max-w-7xl mx-auto px-6">
@@ -86,13 +108,12 @@ const PickupDelivery: React.FC = () => {
             className="rounded-2xl overflow-hidden shadow-lg bg-white"
           >
             <video
-              src="/pickup-delivery.mp4"   
-              autoPlay
+              ref={videoRef}
+              src="/pickup-delivery.mp4"
               muted
               loop
               playsInline
-              preload="auto"
-              poster="/pickup-process.jpg" 
+              preload="none"
               className="w-full h-full object-cover"
             >
               Your browser does not support the video tag.
